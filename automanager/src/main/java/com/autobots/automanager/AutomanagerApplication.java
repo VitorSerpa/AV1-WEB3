@@ -14,6 +14,7 @@ import com.autobots.automanager.entidades.Documento;
 import com.autobots.automanager.entidades.Endereco;
 import com.autobots.automanager.entidades.Telefone;
 import com.autobots.automanager.repositorios.ClienteRepositorio;
+import com.autobots.automanager.repositorios.TelefoneRepositorio;
 
 @SpringBootApplication
 public class AutomanagerApplication {
@@ -25,7 +26,8 @@ public class AutomanagerApplication {
 	@Component
 	public static class Runner implements ApplicationRunner {
 		@Autowired
-		public ClienteRepositorio repositorio;
+		public ClienteRepositorio repositorioCliente;
+		public TelefoneRepositorio repositorioRelefone; 
 
 		@Override
 		public void run(ApplicationArguments args) throws Exception {
@@ -53,18 +55,7 @@ public class AutomanagerApplication {
 			endereco.setInformacoesAdicionais("Hotel Copacabana palace");
 			cliente.setEndereco(endereco);
 			
-			Documento rg = new Documento();
-			rg.setTipo("RG");
-			rg.setNumero("1500");
-			
-			Documento cpf = new Documento();
-			cpf.setTipo("RG");
-			cpf.setNumero("00000000001");
-			
-			cliente.getDocumentos().add(rg);
-			cliente.getDocumentos().add(cpf);
-			
-			repositorio.save(cliente);
+			repositorioCliente.save(cliente);
 		}
 	}
 
